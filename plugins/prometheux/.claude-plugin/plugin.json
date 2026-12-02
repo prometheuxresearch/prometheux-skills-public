@@ -8,8 +8,10 @@
     "url": "https://www.prometheux.ai"
   },
   "homepage": "https://docs.prometheux.ai/integrations/mcp/claude",
+  "privacyPolicyUrl": "https://www.prometheux.ai/privacy-policy.html",
   "repository": "https://github.com/prometheuxresearch/prometheux-skills-public",
   "license": "SEE LICENSE IN LICENSE",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "knowledge-graph",
     "ontology",
