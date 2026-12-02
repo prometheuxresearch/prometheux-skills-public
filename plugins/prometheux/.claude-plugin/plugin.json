@@ -1,0 +1,13 @@
+{
+  "name": "prometheux",
+  "displayName": "Prometheux",
+  "version": "0.1.0",
+  "description": "Build and run Prometheux knowledge graphs from Claude: connect data, design ontologies, author Vadalog, SQL and Python concepts, and present results in apps, guided by Prometheux's own playbooks.",
+  "author": {
+    "name": "Prometheux",
+    "url": "https://www.prometheux.ai"
+  },
+  "homepage": "https://docs.prometheux.ai/integrations/mcp/claude",
+  "repository": "https://github.com/prometheuxresearch/prometheux-skills-public",
+  "keywords": ["knowledge-graph", "ontology", "vadalog", "reasoning", "data", "lineage"]
+}

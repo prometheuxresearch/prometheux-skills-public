@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "prometheux": {
+      "type": "http",
+      "url": "https://api.prometheux.ai/px-remote-mcp-server/mcp"
+    }
+  }
+}

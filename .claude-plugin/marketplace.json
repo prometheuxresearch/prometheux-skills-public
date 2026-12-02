@@ -1,0 +1,15 @@
+{
+  "name": "prometheux",
+  "description": "Prometheux plugins for Claude Code: the Prometheux MCP server plus the playbooks for building knowledge graphs.",
+  "owner": {
+    "name": "Prometheux",
+    "url": "https://www.prometheux.ai"
+  },
+  "plugins": [
+    {
+      "name": "prometheux",
+      "source": "./plugins/prometheux",
+      "description": "Build and run Prometheux knowledge graphs from Claude."
+    }
+  ]
+}
