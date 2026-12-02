@@ -83,6 +83,8 @@ Each skill's `SKILL.md` says what it covers and when the agent should use it.
   Prometheux workspace with your permissions. The agent sends the arguments it
   chooses (for example concept code or a question about your data) and receives
   the results.
+- Prometheux stores what your agent creates or saves (concepts, results,
+  notes, apps) in your workspace until you delete it.
 - Sign-in uses OAuth. Your API key is entered on the Prometheux sign-in page,
   never in the chat.
 - Tools that create, change or delete data are marked as such, so your agent

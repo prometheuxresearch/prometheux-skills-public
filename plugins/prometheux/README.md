@@ -41,6 +41,8 @@ Full guide: https://docs.prometheux.ai/integrations/mcp/claude
   your Prometheux workspace (`api.prometheux.ai`). Claude sends the tool
   arguments it chooses (for example concept code, ontology ids, questions about
   your data) and receives the results.
+- Prometheux stores what your agent creates or saves (concepts, results,
+  notes, apps) in your workspace until you delete it.
 - Sign-in uses OAuth. Your API key is entered on the Prometheux sign-in page,
   never in Claude, and is sealed in an encrypted token that the server does not
   store.
