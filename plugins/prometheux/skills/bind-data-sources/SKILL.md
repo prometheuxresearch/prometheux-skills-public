@@ -37,7 +37,7 @@ Syntax rules (these are the mistakes that actually break binds):
 
 When your tools include `list_secrets`, the user keeps passwords, tokens and keys
 in a secrets vault (their own, or the ontology's) and a bind refers to one by name
-as `${secret:NAME}`. JarvisPy puts the value in just before the program reaches the
+as `${secret:NAME}`. Prometheux puts the value in just before the program reaches the
 engine; the value never appears in the concept, the chat or the run's output.
 
 ```prolog
