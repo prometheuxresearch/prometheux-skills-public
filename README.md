@@ -1,34 +1,97 @@
-# Prometheux skills (public)
+# Prometheux skills for AI agents
 
-Prometheux skills and plugins for AI agents (Agent Skills standard), packaged as a Claude Code marketplace. The plugin lives in
-[`plugins/prometheux`](plugins/prometheux) — see its README for what it does.
+[Prometheux](https://www.prometheux.ai) is a knowledge graph and reasoning
+platform: connect your data, model it as an ontology, and derive new facts with
+explainable rules written in Vadalog, SQL, Python or Cypher.
 
-## Install (Claude Code)
+This repository gives AI agents what they need to work in Prometheux for you:
+
+- **Skills**: step-by-step playbooks in the open
+  [Agent Skills](https://agentskills.io) format, the same ones Prometheux's own
+  assistant follows.
+- **The Prometheux MCP server**: a remote
+  [Model Context Protocol](https://modelcontextprotocol.io) server that gives the
+  agent the tools to act in your workspace.
+
+The skills teach the agent *how* to do the work; the MCP server lets it *do* it.
+Use them together.
+
+## Requirements
+
+- A Prometheux account. Sign up at [prometheux.ai](https://www.prometheux.ai).
+- A Prometheux API key, from **Settings → API keys** in the Prometheux app. You
+  enter it once, on the Prometheux sign-in page that opens when your agent first
+  connects.
+
+## Install
+
+### Claude Code
 
 ```
 /plugin marketplace add prometheuxresearch/prometheux-skills-public
 /plugin install prometheux@prometheux-skills
 ```
 
-## Where the skills come from
+This installs the skills and connects the MCP server. The first time Claude uses
+a Prometheux tool, a browser window opens the Prometheux sign-in page.
 
-> Generated from a private source repo. Open issues here, but don't edit
-> `skills/` — changes are overwritten by the next sync.
+### Claude (web and desktop)
 
-`plugins/prometheux/skills/` is **generated** — do not edit it here. The source
-of truth is the private `prometheux-skills` repo, which jarvispy also serves to
-the in-app assistant and over MCP. To update:
+Add Prometheux as a connector with the server URL
+`https://api.prometheux.ai/px-remote-mcp-server`. Step-by-step guide:
+[docs.prometheux.ai/integrations/mcp/claude](https://docs.prometheux.ai/integrations/mcp/claude).
 
-```
-scripts/sync_skills.py ../prometheux-skills      # needs pyyaml; prints PASS/FAIL
-claude plugin validate --strict plugins/prometheux
-claude plugin validate --strict .
-```
+### Other agents
 
-Then raise `version` in `plugins/prometheux/.claude-plugin/plugin.json`
-and commit. The Claude directory publishes each new commit on the tracked
-branch as a new version, so commit only what should ship.
+Any agent that supports Agent Skills and remote MCP servers can use these:
 
-The sync renames each skill to its folder id, folds `when_to_use` into
-`description` (max 1024 characters; dropped with a WARN when too long) and leaves out skills that only make sense
-inside the Prometheux web app (`handle-attachment`, `connect-via-mcp`).
+1. Copy the folders in [`plugins/prometheux/skills/`](plugins/prometheux/skills)
+   into your agent's skills directory (see your agent's documentation for where
+   that is).
+2. Add the MCP server as a remote (streamable HTTP) server with OAuth:
+   `https://api.prometheux.ai/px-remote-mcp-server/mcp`
+
+## Try it
+
+Once connected, ask your agent things like:
+
+- "List my Prometheux ontologies."
+- "Connect my Postgres database and show me what tables it has."
+- "Create a concept that flags customers with more than three late payments, then run it."
+- "Which suppliers are indirectly controlled by the same parent company?"
+- "Build an app that shows the top suppliers by risk score."
+
+## Skills
+
+| Area | Skills |
+|---|---|
+| Plan and model | `build-solution`, `design-schema`, `document-to-kg` |
+| Write concepts | `author-concept`, `generate-vadalog`, `author-sql-concept`, `author-python-concept`, `author-cypher-concept`, `author-llm-concept`, `author-context-concept` |
+| Vadalog reference | `vadalog-syntax`, `graph-analytics`, `vadalog-performance` |
+| Data | `manage-data-sources`, `bind-data-sources`, `csv-mock-data`, `answer-data-questions` |
+| Present results | `build-app` |
+| Operate | `manage-compute`, `manage-databricks-compute`, `manage-schedules`, `manage-ontology-versions`, `move-ontologies` |
+| Collaborate and remember | `manage-sharing-and-teams`, `manage-context-notes` |
+
+Each skill's `SKILL.md` says what it covers and when the agent should use it.
+
+## Data and privacy
+
+- The skills are plain text instructions. Nothing in this repository runs code
+  on your machine.
+- Tool calls go over HTTPS to the Prometheux MCP server, which acts in your
+  Prometheux workspace with your permissions. The agent sends the arguments it
+  chooses (for example concept code or a question about your data) and receives
+  the results.
+- Sign-in uses OAuth. Your API key is entered on the Prometheux sign-in page,
+  never in the chat.
+- Tools that create, change or delete data are marked as such, so your agent
+  can ask before running them.
+
+Privacy policy: [prometheux.ai/privacy-policy.html](https://www.prometheux.ai/privacy-policy.html)
+
+## Support
+
+- Documentation: [docs.prometheux.ai](https://docs.prometheux.ai)
+- Questions and bug reports: open an issue in this repository, or email
+  business@prometheux.co.uk
