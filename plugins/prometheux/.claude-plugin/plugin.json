@@ -9,5 +9,13 @@
   },
   "homepage": "https://docs.prometheux.ai/integrations/mcp/claude",
   "repository": "https://github.com/prometheuxresearch/prometheux-skills-public",
-  "keywords": ["knowledge-graph", "ontology", "vadalog", "reasoning", "data", "lineage"]
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "knowledge-graph",
+    "ontology",
+    "vadalog",
+    "reasoning",
+    "data",
+    "lineage"
+  ]
 }

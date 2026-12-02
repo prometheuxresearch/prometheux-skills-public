@@ -95,3 +95,8 @@ Privacy policy: [prometheux.ai/privacy-policy.html](https://www.prometheux.ai/pr
 - Documentation: [docs.prometheux.ai](https://docs.prometheux.ai)
 - Questions and bug reports: open an issue in this repository, or email
   business@prometheux.co.uk
+
+## License
+
+Proprietary. You may install and use these skills to work with Prometheux;
+see [LICENSE](LICENSE) for the terms.
