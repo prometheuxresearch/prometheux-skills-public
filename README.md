@@ -7,7 +7,7 @@ Prometheux skills and plugins for AI agents (Agent Skills standard), packaged as
 
 ```
 /plugin marketplace add prometheuxresearch/prometheux-skills-public
-/plugin install prometheux@prometheux
+/plugin install prometheux@prometheux-skills
 ```
 
 ## Where the skills come from
