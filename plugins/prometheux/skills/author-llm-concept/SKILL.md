@@ -28,7 +28,7 @@ like a `use_px_concept(...)` call in a Python concept. So:
   left in the prompt as the literal text `{{typo}}` — the model then reasons over
   a placeholder instead of your data, and the run "succeeds". This is the single
   most common way an LLM concept goes wrong; `validate_concept` with a
-  `ontology_id` is what catches it.
+  `project_id` is what catches it.
 - A `context` upstream is substituted as a readable text window (each note's
   title and text); a tabular upstream is substituted as JSON-lines records.
 - **Every reference is capped at `row_limit` (100 by default)** — rows for a
@@ -101,7 +101,7 @@ the guard pattern:
 The model proposes; a Vadalog rule decides. Prefer this over trusting the model's
 own judgement inside the prompt.
 
-Re-running always costs a provider call, which is why running the whole ontology to
+Re-running always costs a provider call, which is why running the whole project to
 test one prompt is the wrong move: call `run_concept` on the concept itself with
 `run_mode: "single"`, which rebuilds only this concept over the upstream results
 that already exist and cannot fan out into a chain of provider calls. On
@@ -112,7 +112,7 @@ uncapped because it is their own key.
 
 ### Validate and save
 1. Call `validate_concept` with `concept_type` `llm`, the prompt as `definition`, the
-   `concept_config`, **and** the `ontology_id` — without the ontology it cannot
+   `concept_config`, **and** the `project_id` — without the project it cannot
    resolve `{{references}}` and will not tell you about a typo. It also rejects a
    nameless or duplicated output column and a non-numeric `temperature`.
 2. Call `create_concept` with `concept_type` `llm`, a `concept_name` (always
@@ -129,7 +129,7 @@ uncapped because it is their own key.
 **Extraction from a context concept, into typed columns.**
 ```
 create_concept(
-  ontology_id="p1",
+  project_id="p1",
   concept_type="llm",
   concept_name="contract_terms",
   definition=(
@@ -153,7 +153,7 @@ create_concept(
 **Scoring a dynamic window with a specific provider.**
 ```
 create_concept(
-  ontology_id="p1",
+  project_id="p1",
   concept_type="llm",
   concept_name="vendor_risk",
   definition=(
@@ -180,5 +180,5 @@ create_concept(
   column on extractions.
 - `temperature: 0` unless variation is genuinely wanted.
 - `connection` only if the user has that connection saved.
-- `validate_concept` passed **with** `ontology_id`.
+- `validate_concept` passed **with** `project_id`.
 - An LLM step is really warranted — a query would not have done it deterministically.

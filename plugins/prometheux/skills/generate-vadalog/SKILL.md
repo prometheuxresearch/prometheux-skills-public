@@ -12,7 +12,7 @@ the `vadalog-syntax` skill.
 
 ### The task
 Translate a natural language requirement into correct, minimal Vadalog, using
-the real predicate and field names from the ontology's data sources and concepts.
+the real predicate and field names from the project's data sources and concepts.
 
 ### Variable rules (the mistakes that matter most)
 1. Variables are PLACEHOLDERS that bind to values from predicates.

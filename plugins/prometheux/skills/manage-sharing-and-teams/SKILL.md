@@ -1,6 +1,6 @@
 ---
 name: manage-sharing-and-teams
-description: How to share an ontology with a person or a team, see and change who can reach it, hide or protect individual concepts, accept or join what others shared, and run a team (create, invite, approve, promote, remove, leave, transfer, delete) — with exact recipients, per-call consent for anything that grants access, and a clear hand-off to the app for seats, asking to join a team, and linking an email domain. When the user asks to share an ontology with someone or with a team, to see or change who has access to one, to stop sharing it, to hide a concept from someone or make it read-only or writable for them, to accept, join or leave something shared with them, or to create, look at, join, leave or manage a team (invitations, join requests, members, admins, ownership, deleting it).
+description: How to share a project with a person or a team, see and change who can reach it, hide or protect individual concepts, accept or join what others shared, and run a team (create, invite, approve, promote, remove, leave, transfer, delete) — with exact recipients, per-call consent for anything that grants access, and a clear hand-off to the app for seats, asking to join a team, and linking an email domain. When the user asks to share a project with someone or with a team, to see or change who has access to one, to stop sharing it, to hide a concept from someone or make it read-only or writable for them, to accept, join or leave something shared with them, or to create, look at, join, leave or manage a team (invitations, join requests, members, admins, ownership, deleting it).
 ---
 ## Managing sharing, access and teams
 
@@ -33,30 +33,30 @@ They work the same in the app's assistant and over MCP.
 - **One action per call.** There is no bulk share or bulk invite. For several people,
   call once per person.
 
-### Sharing an ontology
-1. Get the `ontology_id` (the user's current ontology, or `list_ontologies`). Only
+### Sharing a project
+1. Get the `project_id` (the user's current project, or `list_projects`). Only
    the owner can share it.
-2. `share_project(ontology_id, recipient, role)`:
+2. `share_project(project_id, recipient, role)`:
    - `recipient` is a person or `{team_id}`; `role` is `viewer` (read) or `editor`
      (read and change concepts).
    - `expires_at` (optional): an ISO date or datetime; a bare date ends at the end
      of that day, UTC. Omit for no end date.
    - `share_filesystem` defaults to true, as in the app: the recipient can also read
-     the ontology's tables in storage. Leave it unless the user asks otherwise.
+     the project's tables in storage. Leave it unless the user asks otherwise.
    - Sharing again with the same recipient replaces the earlier share.
 3. Tell the user what the recipient does next: a person accepts it; for a team share,
    **each member joins it** themselves (see "Something shared with the user"). Until
-   then they don't see the ontology.
+   then they don't see the project.
 
-**Files the ontology reads.** A concept that reads a file from the owner's own
-storage can't be rebuilt by recipients. When connecting a file that an ontology
-needs, pass that ontology's `ontology_id` to `connect_file_as_datasource`: the file
-is copied into the ontology's sources folder, which the share already grants.
+**Files the project reads.** A concept that reads a file from the owner's own
+storage can't be rebuilt by recipients. When connecting a file that a project
+needs, pass that project's `project_id` to `connect_file_as_datasource`: the file
+is copied into the project's sources folder, which the share already grants.
 Recipients can connect a file into it only with an editor share of their own (not a
 viewer, not through a team).
 
 ### Seeing and changing who has access
-- `list_project_access(ontology_id)` (owner only) lists the shares — person or team,
+- `list_project_access(project_id)` (owner only) lists the shares — person or team,
   role, status, end date, how many team members joined — and the access rules on
   top. It gives the `share_id` the next two tools need; never guess one.
 - `update_share(share_id, role)` changes a share's role. For a team share that is the
@@ -66,8 +66,8 @@ viewer, not through a team).
 - If the result carries a `note` that statuses may be out of date, pass it on: a
   recipient's accept or leave may not show yet.
 
-### Access rules on a shared ontology
-`set_access_rule(ontology_id, subject, level, concept?)` refines a share. `subject` is
+### Access rules on a shared project
+`set_access_rule(project_id, subject, level, concept?)` refines a share. `subject` is
 a person or `{team_id}`.
 - **With `concept`:** `hidden` (they don't see it), `read_only`, or `read_write`.
 - **Without `concept`:** one person's project-wide role, different from their team's
@@ -82,7 +82,7 @@ a person or `{team_id}`.
 - `list_shared_with_me` lists personal shares waiting to be accepted, team shares
   the user can join, and those already open, each with its `share_id`.
 - `respond_to_share(share_id, action)`: `accept` a personal share, `join` a team
-  share, or `leave` one. After accepting or joining, the ontology is the user's to
+  share, or `leave` one. After accepting or joining, the project is the user's to
   open and read at the share's role.
 
 ### Teams
@@ -137,8 +137,8 @@ app instead of trying another route:
   one.
 
 ### When a call is refused
-- **"Not available in a shared-ontology session"**: the user is working inside an
-  ontology someone shared with them, and sharing acts on their own account. They
+- **"Not available in a shared-project session"**: the user is working inside a
+  project someone shared with them, and sharing acts on their own account. They
   manage sharing from their own workspace.
 - **A paid-plan message** (on `share_project`, `update_share`, or `set_access_rule`):
   sharing is a paid feature on this account. Pass the message on; don't retry.

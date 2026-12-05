@@ -89,8 +89,8 @@ directly, or by `run_mode: "all"`; it is only left alone when reached as
 somebody else's dependency. Freezing is a deliberate choice about someone's
 data: propose it and say what it means, rather than applying it unasked.
 
-("Frozen" here has nothing to do with an ontology snapshot, which the
-manage-ontology-versions skill also calls a checkpoint.)
+("Frozen" here has nothing to do with a project snapshot, which the
+manage-project-versions skill also calls a checkpoint.)
 
 The other direction is `refresh_mode: "always"` ("Always rerun"): a concept
 whose code reads from somewhere the platform cannot track — an API alongside

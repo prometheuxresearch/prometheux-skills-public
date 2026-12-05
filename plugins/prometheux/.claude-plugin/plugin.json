@@ -1,7 +1,7 @@
 {
   "name": "prometheux",
   "displayName": "Prometheux",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Build and run Prometheux knowledge graphs from Claude: connect data, design ontologies, author Vadalog, SQL and Python concepts, and present results in apps, guided by Prometheux's own playbooks.",
   "author": {
     "name": "Prometheux",

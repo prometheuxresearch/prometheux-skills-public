@@ -9,10 +9,10 @@ full lifecycle through seven tools:
 - Reads: `list_policies`, `get_policy`, `get_policy_runs`.
 - Writes: `create_policy`, `update_policy`, `delete_policy`, `trigger_policy`.
 
-Policies are ontology-scoped, so every tool takes an `ontology_id`.
+Policies are project-scoped, so every tool takes a `project_id`.
 
 ### Always list first
-Call `list_policies(ontology_id)` (optionally filtered by `concept_name`) to see
+Call `list_policies(project_id)` (optionally filtered by `concept_name`) to see
 what already exists and to get the `policy_id` needed by `get_policy`,
 `get_policy_runs`, `update_policy`, `delete_policy`, and `trigger_policy`. Never
 guess a `policy_id` — obtain it from `list_policies` in the same conversation.
@@ -53,7 +53,7 @@ ever offers Allow once). Don't type your own yes/no question — say what you ar
 about to do, call the tool, and let that control confirm. If it returns
 `needs_authorization`, stop and wait; if `read_only`, you're in ask mode, so
 explain you can't change schedules this session.
-- `create_policy` — needs `ontology_id`, `concept_name`, `trigger_type`,
+- `create_policy` — needs `project_id`, `concept_name`, `trigger_type`,
   `trigger_config`. Confirm the concept exists (`list_concepts`) first.
 - `update_policy` — change `trigger_config` and/or `enabled`. Pass at least one.
 - `delete_policy` — permanent, no undo; the concept itself is untouched.
@@ -67,13 +67,13 @@ comes back with a subscription/permission message, don't insist — explain that
 scheduling is part of a paid plan and offer what you can still do (e.g. disable an
 existing policy, or run the concept once manually with `run_concept`).
 
-### Shared ontologies
-In a shared-ontology session the schedule tools are read-only: you can list and
+### Shared projects
+In a shared-project session the schedule tools are read-only: you can list and
 inspect policies, but creating, changing, deleting, or triggering them is blocked
-because only the ontology owner manages automation. If a write is refused for this
+because only the project owner manages automation. If a write is refused for this
 reason, tell the user the owner has to make that change.
 
 ### Debugging a schedule
-If a schedule isn't producing expected results, call `get_policy_runs(ontology_id,
+If a schedule isn't producing expected results, call `get_policy_runs(project_id,
 policy_id)` and read the most recent runs' status and error before changing
 anything.

@@ -12,7 +12,7 @@ concept into the knowledge graph. Always ground the query with `validate_concept
 
 ### The task
 Translate a requirement into a minimal `MATCH … RETURN` query whose matched
-sources are **real predicate names** from the ontology (existing concepts or
+sources are **real predicate names** from the project (existing concepts or
 registered datasources), returning clearly-aliased values.
 
 ### Prometheux-specific wiring (what matters most)

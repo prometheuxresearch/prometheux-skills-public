@@ -20,7 +20,7 @@ go — do not send the user to `list_machines` instead.
 The assistant can manage the user's compute machines through six tools:
 `list_machines`, `get_machine_status` (reads) and `start_machine`,
 `activate_machine`, `stop_machine`, `delete_machine` (writes). These act on the
-signed-in user's own machines — they are user-scoped, not tied to an ontology.
+signed-in user's own machines — they are user-scoped, not tied to a project.
 
 ### Always list first
 `list_machines` returns three groups inside `data`:
@@ -155,8 +155,8 @@ the editor, a schedule, you, or another agent — including the Python concepts 
 the dependencies they are building in parallel. Several runs can be in progress at
 once on a compute machine, so name the one to stop:
 
-- `concept_name` stops that concept's runs; add `ontology_id` when the same name
-  may exist in several ontologies.
+- `concept_name` stops that concept's runs; add `project_id` when the same name
+  may exist in several projects.
 - `execution_id` stops one run. The ids are in `runs_in_progress`, which
   `ENGINE_BUSY` and a `stop_run` that matched nothing both return.
 - No argument stops everything, as the app's Stop button does.
@@ -186,7 +186,7 @@ work on it ends.
   so the engine was left running: it finishes the stopped run's current program
   and discards the result. The other runs are unaffected. `NO_ACTIVE_COMPUTE`
   means there was no engine to stop.
-- In a shared-ontology session the tool is refused: the runs are the owner's,
+- In a shared-project session the tool is refused: the runs are the owner's,
   and a stop would end their work.
 
 ### Reporting status

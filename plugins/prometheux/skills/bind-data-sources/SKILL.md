@@ -36,7 +36,7 @@ Syntax rules (these are the mistakes that actually break binds):
 ### Credentials: reference a secret, never write the value
 
 When your tools include `list_secrets`, the user keeps passwords, tokens and keys
-in a secrets vault (their own, or the ontology's) and a bind refers to one by name
+in a secrets vault (their own, or the project's) and a bind refers to one by name
 as `${secret:NAME}`. Prometheux puts the value in just before the program reaches the
 engine; the value never appears in the concept, the chat or the run's output.
 
@@ -44,10 +44,10 @@ engine; the value never appears in the concept, the chat or the run's output.
 @bind("employees", "postgresql host='pg.example.com', port=5432, username='analyst', password='${secret:PG_PASSWORD}'", "company_db", "employees").
 ```
 
-1. **Call `list_secrets`** for the names this ontology can use. It returns names
+1. **Call `list_secrets`** for the names this project can use. It returns names
    only — you never see a value.
 2. **Name missing?** Ask the user to add it in **Settings → Secrets** (theirs) or
-   the ontology's **Secrets** tab (shared with whoever the ontology is shared with),
+   the project's **Secrets** tab (shared with whoever the project is shared with),
    then call `list_secrets` again. Never ask for the value in chat and never write
    it into a bind, not even "for now".
 3. **A datasource is already connected?** Copy its bind from `list_data_sources`

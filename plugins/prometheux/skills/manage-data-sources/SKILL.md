@@ -5,7 +5,7 @@ description: How to list, preview, connect, edit, refresh, and delete the user's
 ## Managing data sources
 
 Data sources are the databases, files, and tables wired into the user's
-workspace. They are workspace-scoped (not tied to a single ontology). The
+workspace. They are workspace-scoped (not tied to a single project). The
 assistant manages them through:
 - Reads: `list_data_sources`, `preview_data_source`, `list_secrets`.
 - Writes: `create_csv_datasource`, `connect_file_as_datasource`,

@@ -61,7 +61,7 @@ become the concept's fields.
    from the vault: call `use_px_secret("NAME")` **inside `main()`** (at import
    time it raises) with the name written literally, taken from `list_secrets`.
    A missing name: ask the user to add it in **Settings → Secrets** or the
-   ontology's **Secrets** tab. Never ask for the value in chat and never put it in
+   project's **Secrets** tab. Never ask for the value in chat and never put it in
    the code. A script that names a secret is one the user approves before it is
    saved (in MCP it is refused; the user adds the call in the concept editor).
    Never print, return or log the value — it is the user's credential, and

@@ -8,7 +8,7 @@ This is the full procedure for turning a long-form, rule-shaped document into fo
 
 ### 1. Ingest the document as context
 - Call `ingest_document_as_context` with the exact `path` from the attachment block.
-- Pass `scope: "project"` (and the `ontology_id` from the Current Session) when an ontology is open; otherwise `scope: "global"`.
+- Pass `scope: "project"` (and the `project_id` from the Current Session) when a project is open; otherwise `scope: "global"`.
 - The tool chunks, embeds, and persists the document. In your reply, tell the user how many chunks landed and that they can browse them in Settings -> Context Management.
 
 ### 2. Extract candidate concepts

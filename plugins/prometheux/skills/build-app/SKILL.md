@@ -4,9 +4,9 @@ description: Conversational flow, introspection, widget/interaction heuristics, 
 ---
 ## Creating and managing apps
 
-An app is a thin, interactive presentation layer over an ontology's lineage —
+An app is a thin, interactive presentation layer over a project's lineage —
 tables, charts, stat cards, and forms wired to concept output. Each page (tab)
-binds to exactly one ontology. The difficulty lives in the concepts, not the
+binds to exactly one project. The difficulty lives in the concepts, not the
 widgets: your job is to map what the user wants onto the concepts that already
 exist, and to propose lineage changes when the widgets can't express it.
 
@@ -30,8 +30,8 @@ these. If a name isn't reported, it doesn't exist — don't invent it.
 
 Keep it short — get something on screen fast; the user can refine in the editor.
 
-1. **Ontology** — if unspecified, call `list_ontologies` and ask which to use. The
-   app's page binds to this ontology.
+1. **Project** — if unspecified, call `list_projects` and ask which to use. The
+   app's page binds to this project.
 2. **What to show or do** — one question: "What do you want this app to show, and
    should the user be able to change anything (filters, inputs)?" Accept vague,
    natural answers; infer the rest from the concepts.

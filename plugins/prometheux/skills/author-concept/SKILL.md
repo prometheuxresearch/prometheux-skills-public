@@ -104,13 +104,13 @@ output, and **every kind is grounded with `validate_concept` before saving**:
   (ids from `list_context_notes` / `search_context_notes`) or
   `{"mode": "dynamic", "query": "..."}`. It exposes a fixed seven-column note
   table. Validate with `validate_concept` (`concept_type` `context`, empty `definition`,
-  and pass `ontology_id` so the pinned ids are checked for real).
+  and pass `project_id` so the pinned ids are checked for real).
 - **LLM (`llm`):** follow the `author-llm-concept` skill. The body is a prompt
   template whose `{{concept_name}}` references become input binds — they must name
   existing concepts exactly, or they are dropped and left as literal prompt text.
   Declare `concept_config.output_columns` so the output is a typed table.
   Validate with `validate_concept` (`concept_type` `llm`, prompt as `definition`, and
-  pass `ontology_id` so the references are resolved).
+  pass `project_id` so the references are resolved).
 
 ### Chaining concepts — reference by exact predicate name
 When one concept reads another (its body references an upstream concept), use the
@@ -136,11 +136,11 @@ remove the `@output`. See `generate-vadalog`.
 The one exception is an `llm` concept: its prompt is never parsed, so a
 `{{reference}}` that names nothing is **not** rejected — it is dropped from the
 inputs and left in the prompt as literal text. That is why `validate_concept` with
-an `ontology_id` is mandatory for `llm` concepts: it is the only place the mistake
+a `project_id` is mandatory for `llm` concepts: it is the only place the mistake
 surfaces.
 
 ### Create, run, fix (all languages)
-4. Validate the code with `validate_concept` first (pass `concept_type`, plus `concept_name` for `sql`/`cypher`, plus `ontology_id` and `concept_config` for `context`/`llm`) and revise on error. Then call `create_concept`: for `logic` pass the program (omit `concept_type`); for the others pass `concept_type`, `concept_name`, and the body as `definition` — with `concept_config` for `context` (which has no body) and `llm`. Call it immediately if the user asked you to create the concept; if you are proactively suggesting one, present the code first and ask "Shall I create this concept?".
+4. Validate the code with `validate_concept` first (pass `concept_type`, plus `concept_name` for `sql`/`cypher`, plus `project_id` and `concept_config` for `context`/`llm`) and revise on error. Then call `create_concept`: for `logic` pass the program (omit `concept_type`); for the others pass `concept_type`, `concept_name`, and the body as `definition` — with `concept_config` for `context` (which has no body) and `llm`. Call it immediately if the user asked you to create the concept; if you are proactively suggesting one, present the code first and ask "Shall I create this concept?".
 5. **Confirm compute is active BEFORE you run — never fire `run_concept` blindly.** Running against absent or still-`pending` compute produces a **user-visible failed run**, which is exactly what we must avoid. So gate every run: unless a previous execution already succeeded earlier in *this* conversation (proof compute is up), first verify per the `manage-compute` skill — a `user_machines_enabled` machine with `is_active: true`, or `get_machine_status` reporting `started` (only `started` is runnable; `pending` is not); on the user's own Databricks it is `verify_databricks_compute` that decides, and a cluster that is RUNNING but has no engine installed is not runnable either. If none is active, do NOT run: tell the user compute is off and offer to activate one (`activate_machine` is billable — confirm first), then wait until it reaches `started`. Only once compute is confirmed runnable, call `run_concept` to verify the concept executes — validation alone does not guarantee a clean run (bad bind, missing input, runtime error).
 6. If run fails (same loop for all languages): **first tell code errors from compute errors.** If the failure is a compute-availability error (`NO_ACTIVE_COMPUTE`, "No active compute resources available", "Failed to communicate with compute resource", or on Databricks `DATABRICKS_CLUSTER_NOT_RUNNING` / `DATABRICKS_PROMETHEUX_NOT_INSTALLED`), the code is fine — do NOT enter the fix loop or count it against your attempts. Stop retrying, resolve compute per the `manage-compute` skill (check/activate a machine and wait for `started`) or `manage-databricks-compute` (start the cluster and install the engine), then run again. Only for genuine code errors: read the error, correct the body yourself following the matching authoring skill (`generate-vadalog`, `author-sql-concept`, `author-cypher-concept`, `author-python-concept`, `author-context-concept`, or `author-llm-concept`), re-check with `validate_concept`, then call `update_concept` with the same `concept_type`/`concept_name` and `run_concept` again (repeat up to 3 times). For a `context`/`llm` concept, pass `concept_config` only if the configuration itself is what you are changing — omitting it preserves the stored one.
 7. **When the error hands you the fix, apply that fix verbatim.** Some engine errors do more than name the problem: they render the exact annotation to paste. A Databricks write refused because the target table already exists comes back with the `@bind` for `saveMode=overwrite` and the one for `saveMode=append`, spelled out. Copy the line the error gives you instead of writing one from memory — and remember `update_concept` replaces the **whole** body, so an annotation absent from what you send is an annotation deleted. That is how a fix you already announced disappears from the saved concept. Re-read the concept with `get_concept` and confirm the line is there before you re-run. Where the choice destroys data — `overwrite` replaces the rows and the schema of a table the **user** owns — ask which behaviour they want rather than picking one; the exception is a concept's own result table in the platform's catalog, whose bind is generated with `saveMode=overwrite` already because a re-run recomputes it in full.
@@ -184,22 +184,22 @@ its declared inputs do not cover — see the author-python-concept skill.
 `list_concepts` reports each concept's `refresh_mode`.
 
 ### Filing a concept in a folder
-An ontology can organise its concepts into folders in the explorer tree, and both
+A project can organise its concepts into folders in the explorer tree, and both
 `create_concept` and `update_concept` take an optional `group` — the folder name.
 
 Folders are plain labels with no registry of their own: a folder exists exactly as
 long as some concept carries its name. So passing a name nobody uses yet creates
 that folder, and passing one that is already in use files the concept alongside its
 siblings. `list_concepts` reports each concept's `group` (absent when it sits at the
-root), which is how you find the folders an ontology already has.
+root), which is how you find the folders a project already has.
 
-- **Reuse the ontology's own wording rather than inventing a near-duplicate.** Read
+- **Reuse the project's own wording rather than inventing a near-duplicate.** Read
   `list_concepts` first and match it character for character — `Ingestion`, not
   `ingestion` or `Ingestion Layer`, which would silently create a second folder.
 - Omitting `group` on `create_concept` leaves the concept at the root, which is the
   right default. File a concept when the user asks for it, or when you are building
   a set of concepts that clearly belong together (see `build-solution`) — but don't
-  invent a folder for a single concept in an ontology that has none.
+  invent a folder for a single concept in a project that has none.
 - Omitting `group` on `update_concept` keeps the concept where it is, so fixing a
   body never moves it out of the user's folder. Pass `group` only to actually move
   a concept; an empty string moves it back to the root.
@@ -209,7 +209,7 @@ root), which is how you find the folders an ontology already has.
   before a move that touches several concepts.
 
 ### Deleting a concept
-Use `delete_concept(ontology_id, concept_name)` to permanently remove one concept.
+Use `delete_concept(project_id, concept_name)` to permanently remove one concept.
 This is a hard delete with no undo, and it deletes exactly one named concept —
 there is no "delete all concepts" tool, by design.
 

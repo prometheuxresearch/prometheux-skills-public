@@ -199,6 +199,6 @@ result — and never touch the concept's code in response to either.
 
 ### When the account has no Databricks access
 These tools are gated by the same permission as the app's Compute page, and they
-are unavailable in a shared-ontology session (compute belongs to the owner's own
+are unavailable in a shared-project session (compute belongs to the owner's own
 account). If they come back empty or not-available, say so plainly instead of
 retrying.

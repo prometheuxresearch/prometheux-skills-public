@@ -1,6 +1,6 @@
 ---
 name: build-solution
-description: Orchestration order for turning a high-level "build me a solution/app from my data" request into a working ontology — sequencing data, schema, concepts, and an app, delegating each step to its specialist skill. When the user asks to build a whole solution / app / use-case end to end, OR to create/design an ontology for a domain (more than one artifact), rather than a single specific concept, app, or schema.
+description: Orchestration order for turning a high-level "build me a solution/app from my data" request into a working project — sequencing data, schema, concepts, and an app, delegating each step to its specialist skill. When the user asks to build a whole solution / app / use-case end to end, OR to create/design a project for a domain (more than one artifact), rather than a single specific concept, app, or schema.
 ---
 ## Building an end-to-end solution
 
@@ -22,7 +22,7 @@ key term has no definition yet (e.g. "high-risk", "active"), use
 Once scope is clear, call `request_plan_approval` with: a one-line `summary` of
 the end result, the `steps` (one per artifact — the mock datasources, each
 concept, the schema, the app — in dependency order), and `build_tools` listing
-exactly the write tools the plan uses (typically `create_ontology`,
+exactly the write tools the plan uses (typically `create_project`,
 `create_csv_datasource`, `create_concept`, `save_ontology_schema`, and
 `run_concept`). This ONE card shows the plan with a **"Build it"** button and
 halts.
@@ -38,18 +38,18 @@ run **hands-free** — do not stop for confirmation between them. (Destructive
 separately.) If the user wants to adjust, revise and call `request_plan_approval`
 again — not `update_plan`.
 
-### 1. Ontology
-Ensure there is a target ontology. If none is open, call `list_ontologies`; create
-one with `create_ontology` if needed, then open it. Every later step uses this
-`ontology_id`.
+### 1. Project
+Ensure there is a target project. If none is open, call `list_projects`; create
+one with `create_project` if needed, then open it. Every later step uses this
+`project_id`.
 
-When creating a **new** ontology from scratch and a proven foundation would help,
+When creating a **new** project from scratch and a proven foundation would help,
 you may first consult the curated templates: `list_templates` scans the
 catalogue and `get_template` reads a specific one's concepts (whose code may be
 Vadalog, SQL, Cypher, or Python). Treat these as **read-only reference** for
 idiomatic structure and patterns — do not recreate a template that already
 covers the user's need (point them to it instead), and never copy one verbatim;
-build a purpose-built ontology informed by what you learned. This is optional —
+build a purpose-built project informed by what you learned. This is optional —
 skip it for simple or clearly novel requests.
 
 ### 2. Data
@@ -92,7 +92,7 @@ few that best demonstrate the result, `run_concept` those, and cite their row
 counts. Running all N concepts (especially many raw base concepts) is wasteful —
 the engine runs them one at a time — and adds nothing over running the leaves.
 
-Match the proof to the ontology: if it is schema-only, or has no runnable output
+Match the proof to the project: if it is schema-only, or has no runnable output
 yet, or there is no active compute, do NOT force runs — say what you built, note
 it is not yet at an execution point (or why it can't run), and stop. Only claim a
 run "proved" the build when a `run_concept` actually succeeded (rule 9). If a run

@@ -27,7 +27,7 @@ Choose static when an auditor should see the same rows next month. Choose dynami
 when new notes on the topic should flow in without anyone editing the concept.
 
 ### Static mode — pinning notes
-1. Find the ids: `list_context_notes` for the project scope (pass `ontology_id`),
+1. Find the ids: `list_context_notes` for the project scope (pass `project_id`),
    or `search_context_notes` when you know the topic but not the notes. Never
    invent or guess an id.
 2. Pass them verbatim in `concept_config.note_ids`.
@@ -63,24 +63,24 @@ Downstream concepts bind it like any other concept:
 - a **`logic`/`sql`/`python` concept** reads the seven columns as a normal table,
   e.g. to filter by `kind` or join `note_id` against something else.
 
-### Scope: this ontology's notes only
-A context concept resolves notes scoped to **its own ontology**. Global notes
+### Scope: this project's notes only
+A context concept resolves notes scoped to **its own project**. Global notes
 are reference material — visible in the Context page, usable by you in
 conversation — but they are not resolvable by a concept, in either mode. If the
-knowledge must be computable in this ontology, save it as a project-scope note
+knowledge must be computable in this project, save it as a project-scope note
 (see `manage-context-notes`) rather than pinning a global one.
 
 ### Validate and save
 1. Call `validate_concept` with `concept_type` `context`, an empty `definition`, the
-   `concept_config` you are about to save, and the `ontology_id`. Only with the
-   `ontology_id` can it check that the pinned ids actually exist; it also rejects a
+   `concept_config` you are about to save, and the `project_id`. Only with the
+   `project_id` can it check that the pinned ids actually exist; it also rejects a
    dynamic mode with no query, a non-positive `top_k`, and unknown `kinds`.
 2. Call `create_concept` with `concept_type` `context`, a `concept_name` (always
    required — there is no `@output` to derive it from), no `definition`, and the
    `concept_config`.
 3. Run it with `run_concept` to confirm it returns the notes you expected. A
    static concept returning 0 rows means the pins are wrong; a dynamic one
-   returning 0 rows means the query matches nothing in this ontology.
+   returning 0 rows means the query matches nothing in this project.
 4. On `update_concept`, pass `concept_config` **only when the configuration is
    what you are changing** — omitting it keeps the stored pins or query.
 
@@ -89,7 +89,7 @@ knowledge must be computable in this ontology, save it as a project-scope note
 **Static — a policy an LLM concept will apply.**
 ```
 create_concept(
-  ontology_id="p1",
+  project_id="p1",
   concept_type="context",
   concept_name="vendor_contracts",
   description="Contract terms and the payment compliance policy, as pinned notes",
@@ -101,7 +101,7 @@ create_concept(
 **Dynamic — a topic over a growing document corpus.**
 ```
 create_concept(
-  ontology_id="p1",
+  project_id="p1",
   concept_type="context",
   concept_name="vendor_signals",
   description="Retrieves the notes about payment disputes and supply risk on every run",
@@ -119,6 +119,6 @@ create_concept(
   and the list is non-empty.
 - Dynamic: `query` is a topic phrase; `kinds` (if used) are real note kinds.
 - The notes are project-scope, not global.
-- `validate_concept` passed **with** `ontology_id`.
+- `validate_concept` passed **with** `project_id`.
 - You know which downstream concept will consume the window — a context concept
   no one reads is a note, not a concept.

@@ -12,7 +12,7 @@ conversion) and revise on error before saving.
 
 ### The task
 Translate a requirement into a minimal `SELECT` query whose `FROM`/`JOIN` sources
-are **real predicate names** from the ontology (existing concepts or registered
+are **real predicate names** from the project (existing concepts or registered
 datasources), and whose returned columns are clearly aliased.
 
 ### Prometheux-specific wiring (what matters most)

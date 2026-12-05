@@ -1,13 +1,13 @@
 ---
 name: manage-context-notes
-description: How to capture, retrieve, supersede, promote, and delete durable memory notes (preferences and facts) about the user/company/ontology, including the choice between promoting a rule-stating note into an executable concept and pinning fact-bearing notes into a context concept. When the user states a lasting preference/rule/definition/decision worth remembering, asks what you remember, wants to update or forget a remembered fact, or wants remembered content to become usable by a pipeline (as a concept or as pinned context).
+description: How to capture, retrieve, supersede, promote, and delete durable memory notes (preferences and facts) about the user/company/project, including the choice between promoting a rule-stating note into an executable concept and pinning fact-bearing notes into a context concept. When the user states a lasting preference/rule/definition/decision worth remembering, asks what you remember, wants to update or forget a remembered fact, or wants remembered content to become usable by a pipeline (as a concept or as pinned context).
 ---
 ## Managing context notes (durable memory)
 
 The Context Layer is durable memory that persists across turns. Notes have one of
 two kinds: `preference` (HOW to interact with the user — style, format, locale,
 response language) and `fact` (everything else worth remembering — definitions,
-   business rules, decisions, pointers, hypotheses, ontology/company context). When
+   business rules, decisions, pointers, hypotheses, project/company context). When
 unsure, pick `fact`.
 
 ### When to save a note
@@ -16,9 +16,9 @@ unsure, pick `fact`.
    Do NOT save ephemeral, one-off, or purely conversational content.
 2. Always tell the user what you are saving — never call `save_context_note`
    silently.
-3. **scope** — DEFAULT to `project` whenever an ontology is open (pass its
-   `ontology_id`); the conversation is almost always about that ontology. Use
-   `global` only for facts/preferences that obviously apply across every ontology
+3. **scope** — DEFAULT to `project` whenever a project is open (pass its
+   `project_id`); the conversation is almost always about that project. Use
+   `global` only for facts/preferences that obviously apply across every project
    (device-wide style, locale, personal conventions, company-wide master facts).
 4. **pinned** — only for notes that must always be retrieved. Use sparingly.
 
@@ -30,7 +30,7 @@ same scope, find the older note id(s), and pass them in `supersedes` on the new
 returns contradictory duplicates.
 
 ### Answering "what do you remember about X?"
-Call `list_context_notes` for the relevant scope (pass `ontology_id` for project
+Call `list_context_notes` for the relevant scope (pass `project_id` for project
 scope). Results are pinned-first, then newest-first; `created_at` identifies the
 newest when there are near-duplicates, and a non-null `superseded_by` means the
 note is already hidden from retrieval. Summarise the notes in plain language —
@@ -61,8 +61,8 @@ When the user wants to formalise a remembered **fact** (a definition, business
 rule, or hypothesis) as an executable concept:
 1. Call `list_context_notes` to find the note id. Only `kind='fact'` notes are
    promotable — promoting a preference is rejected.
-2. Call `promote_context_to_concept` with the `note_id` and `ontology_id`. It
-   returns the note text, any existing ontology predicates/fields
+2. Call `promote_context_to_concept` with the `note_id` and `project_id`. It
+   returns the note text, any existing project predicates/fields
    (`tagged_concepts`), and a suggested description — it does NOT author or save
    anything.
 3. Author a `logic` concept from the note text following the `generate-vadalog`
